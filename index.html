@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味家庭测试</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: #f0f0f0;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 18px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab.active {
+            background-color: white;
+            color: #ff416c;
+        }
+        
+        .tab:not(.active):hover {
+            background-color: rgba(255, 65, 108, 0.1);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+        }
+        
+        .content {
+            padding: 30px;
+            min-height: 400px;
+        }
+        
+        .section {
+            display: none;
+            animation: slideIn 0.5s ease-in-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border: 1px solid #eee;
+        }
+        
+        h2 {
+            color: #ff416c;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, input:focus {
+            border-color: #ff416c;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 65, 108, 0.2);
+        }
+        
+        button {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .result {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f4 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: center;
+            display: none;
+            animation: popIn 0.5s ease;
+            border-left: 5px solid #ff416c;
+        }
+        
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .result h3 {
+            color: #ff416c;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .result p {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin: 15px 0;
+        }
+        
+        .icon-large {
+            font-size: 3rem;
+            margin: 20px 0;
+            color: #ff416c;
+        }
+        
+        .parent-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+        }
+        
+        .parent-icon {
+            font-size: 4rem;
+            color: #3498db;
+        }
+        
+        .mother-icon {
+            color: #e84393;
+        }
+        
+        .fun-fact {
+            background-color: #fffae6;
+            border-left: 4px solid #ffcc00;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .parent-icon {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-home"></i> 趣味家庭测试</h1>
+            <p class="subtitle">父母性别测试 · 年龄计算器 · 家庭小助手</p>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="parent-test">父母性别测试</div>
+            <div class="tab" data-tab="age-calculator">年龄计算器</div>
+        </div>
+        
+        <div class="content">
+            <!-- 父母性别测试部分 -->
+            <div id="parent-test" class="section active">
+                <div class="card">
+                    <h2><i class="fas fa-venus-mars"></i> 父母性别测试</h2>
+                    <p>想知道孩子的性别与父母性别的关系吗？填写以下信息进行测试：</p>
+                    
+                    <div class="form-group">
+                        <label for="father-gender"><i class="fas fa-male"></i> 父亲性别</label>
+                        <select id="father-gender">
+                            <option value="male">男性</option>
+                            <option value="female">女性</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mother-gender"><i class="fas fa-female"></i> 母亲性别</label>
+                        <select id="mother-gender">
+                            <option value="female">女性</option>
+                            <option value="male">男性</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="child-gender"><i class="fas fa-child"></i> 孩子性别</label>
+                        <select id="child-gender">
+                            <option value="male">男性</option>
+                            <option value="female">女性</option>
+                        </select>
+                    </div>
+                    
+                    <button id="test-gender-btn">
+                        <i class="fas fa-flask"></i> 开始测试
+                    </button>
+                    
+                    <div id="gender-result" class="result">
+                        <h3>测试结果</h3>
+                        <div class="parent-icons">
+                            <div>
+                                <i id="father-icon" class="fas fa-male parent-icon"></i>
+                                <p>父亲</p>
+                            </div>
+                            <div>
+                                <i id="mother-icon" class="fas fa-female parent-icon mother-icon"></i>
+                                <p>母亲</p>
+                            </div>
+                        </div>
+                        <i id="child-icon" class="fas fa-child icon-large"></i>
+                        <p id="gender-result-text">结果将显示在这里...</p>
+                        
+                        <div class="fun-fact">
+                            <i class="fas fa-lightbulb"></i> <strong>趣味小知识：</strong> 
+                            生物学上，孩子的性别由父亲的精子决定。X染色体精子产生女孩，Y染色体精子产生男孩。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 年龄计算器部分 -->
+            <div id="age-calculator" class="section">
+                <div class="card">
+                    <h2><i class="fas fa-birthday-cake"></i> 年龄计算器</h2>
+                    <p>想知道自己或家人的确切年龄吗？填写出生日期进行计算：</p>
+                    
+                    <div class="form-group">
+                        <label for="birth-date"><i class="fas fa-calendar-alt"></i> 出生日期</label>
+                        <input type="date" id="birth-date" max="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="target-date"><i class="fas fa-calendar-day"></i> 计算到哪个日期？ (可选)</label>
+                        <input type="date" id="target-date">
+                    </div>
+                    
+                    <button id="calculate-age-btn">
+                        <i class="fas fa-calculator"></i> 计算年龄
+                    </button>
+                    
+                    <div id="age-result" class="result">
+                        <h3>计算结果</h3>
+                        <i class="fas fa-user-clock icon-large"></i>
+                        <p id="age-result-text">结果将显示在这里...</p>
+                        <p id="age-details"></p>
+                        
+                        <div class="fun-fact">
+                            <i class="fas fa-lightbulb"></i> <strong>你知道吗：</strong> 
+                            人的一生中平均会庆祝78.7个生日，但时间感知随着年龄增长而变化——儿童时期感觉时间慢，成年后感觉时间快得多。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 趣味家庭测试工具 | 仅供娱乐参考 | 生物学数据仅供参考</p>
+        </div>
+    </div>
+
+    <script>
+        // 设置当前日期为最大值
+        document.getElementById('birth-date').max = new Date().toISOString().split('T')[0];
+        document.getElementById('target-date').value = new Date().toISOString().split('T')[0];
+        
+        // 标签切换功能
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 移除所有活动标签和内容
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                // 添加活动状态到当前标签
+                tab.classList.add('active');
+                
+                // 显示对应内容
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // 父母性别测试功能
+        document.getElementById('test-gender-btn').addEventListener('click', () => {
+            const fatherGender = document.getElementById('father-gender').value;
+            const motherGender = document.getElementById('mother-gender').value;
+            const childGender = document.getElementById('child-gender').value;
+            
+            // 更新图标
+            document.getElementById('father-icon').className = fatherGender === 'male' ? 
+                'fas fa-male parent-icon' : 'fas fa-female parent-icon mother-icon';
+                
+            document.getElementById('mother-icon').className = motherGender === 'female' ? 
+                'fas fa-female parent-icon mother-icon' : 'fas fa-male parent-icon';
+                
+            document.getElementById('child-icon').className = childGender === 'male' ? 
+                'fas fa-male icon-large' : 'fas fa-female icon-large';
+            
+            // 显示结果
+            const resultElement = document.getElementById('gender-result');
+            const resultText = document.getElementById('gender-result-text');
+            
+            // 生成有趣的测试结果
+            const combinations = [
+                `这个家庭由一位${fatherGender==='male'?'父亲':'母亲'}和一位${motherGender==='female'?'母亲':'父亲'}组成，`,
+                `孩子的性别为${childGender==='male'?'男性':'女性'}。`,
+                `在这个家庭组合中，${fatherGender==='male'?'父亲':'母亲'}提供了${childGender==='male'?'Y':'X'}染色体，`,
+                `${motherGender==='female'?'母亲':'父亲'}提供了X染色体。`
+            ];
+            
+            resultText.innerHTML = combinations.join('<br>');
+            resultElement.style.display = 'block';
+        });
+        
+        // 年龄计算功能
+        document.getElementById('calculate-age-btn').addEventListener('click', () => {
+            const birthDate = new Date(document.getElementById('birth-date').value);
+            const targetDateInput = document.getElementById('target-date').value;
+            const targetDate = targetDateInput ? new Date(targetDateInput) : new Date();
+            
+            // 验证输入
+            if (!birthDate.getTime()) {
+                alert('请输入有效的出生日期！');
+                return;
+            }
+            
+            if (birthDate > targetDate) {
+                alert('出生日期不能在目标日期之后！');
+                return;
+            }
+            
+            // 计算年龄
+            let years = targetDate.getFullYear() - birthDate.getFullYear();
+            let months = targetDate.getMonth() - birthDate.getMonth();
+            let days = targetDate.getDate() - birthDate.getDate();
+            
+            // 调整负数的月份和天数
+            if (days < 0) {
+                months--;
+                // 获取上个月的天数
+                const lastMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            // 显示结果
+            const resultElement = document.getElementById('age-result');
+            const resultText = document.getElementById('age-result-text');
+            const ageDetails = document.getElementById('age-details');
+            
+            let ageDescription = `${years}岁`;
+            if (years > 0) {
+                if (months > 0) ageDescription += ` ${months}个月`;
+                if (months === 0 && days > 0) ageDescription += ` ${days}天`;
+            } else if (months > 0) {
+                ageDescription = `${months}个月${days}天`;
+            } else {
+                ageDescription = `${days}天`;
+            }
+            
+            resultText.textContent = `您的年龄是: ${ageDescription}`;
+            
+            // 添加年龄阶段描述
+            const stages = [
+                {min: 0, max: 1, text: "👶 婴儿期"},
+                {min: 1, max: 3, text: "🧒 幼儿期"},
+                {min: 3, max: 6, text: "👦 学龄前"},
+                {min: 6, max: 12, text: "👧 童年期"},
+                {min: 12, max: 18, text: "🧑 青少年期"},
+                {min: 18, max: 30, text: "👩 青年期"},
+                {min: 30, max: 45, text: "🧑 中年早期"},
+                {min: 45, max: 60, text: "👨 中年期"},
+                {min: 60, max: 75, text: "👵 年轻老年人"},
+                {min: 75, max: 90, text: "👴 老年人"},
+                {min: 90, max: 999, text: "🧓 长寿老人"}
+            ];
+            
+            const stage = stages.find(s => years >= s.min && years < s.max);
+            ageDetails.textContent = `人生阶段: ${stage.text}`;
+            ageDetails.style.fontSize = '1.2rem';
+            ageDetails.style.marginTop = '10px';
+            ageDetails.style.fontWeight = 'bold';
+            ageDetails.style.color = '#ff416c';
+            
+            resultElement.style.display = 'block';
+        });
+        
+        // 设置今天的日期为默认目标日期
+        const today = new Date();
+        document.getElementById('target-date').value = today.toISOString().split('T')[0];
+    </script>
+</body>
+</html>
